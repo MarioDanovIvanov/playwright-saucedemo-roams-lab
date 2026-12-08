@@ -27,13 +27,17 @@ Este escenario protege lo más importante para el negocio: que el cliente pueda 
 ### Instalación
 
 ```bash
-git clone <url-del-repositorio>
-cd playwirght-saucedemo
+git clone https://github.com/MarioDanovIvanov/playwright-saucedemo-roams-lab.git playwright-saucedemo
+cd playwright-saucedemo
 npm install
 npx playwright install
 ```
 
-`npx playwright install` descarga los navegadores que usa Playwright: Chromium, Firefox y WebKit.
+- El último argumento de `git clone` indica el nombre de la carpeta donde se descarga el proyecto (`playwright-saucedemo`).
+- `npm install` instala Playwright y las dependencias del proyecto.
+- `npx playwright install` descarga los navegadores que usa Playwright: Chromium, Firefox y WebKit.
+
+Todos los comandos siguientes se ejecutan desde la carpeta `playwright-saucedemo`.
 
 ### Ejecución
 
