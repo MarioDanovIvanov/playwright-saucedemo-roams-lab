@@ -48,6 +48,7 @@ test('compra completa de 2 productos con importe correcto', async ({ page }) => 
 
   // 3. Comprobar el carrito: están los 2 productos con el mismo precio que en el catálogo
   await page.getByTestId('shopping-cart-link').click();
+  await expect(page).toHaveURL(/cart\.html/); // Añadida comprobacion de la pagina de carrito
   const lineasCarrito = page.getByTestId('inventory-item');
   await expect(lineasCarrito).toHaveCount(PRODUCTOS.length);
   for (const nombre of PRODUCTOS) {
@@ -58,12 +59,14 @@ test('compra completa de 2 productos con importe correcto', async ({ page }) => 
 
   // 4. Datos del cliente
   await page.getByTestId('checkout').click();
+  await expect(page).toHaveURL(/checkout-step-one\.html/);
   await page.getByTestId('firstName').fill(CLIENTE.firstName);
   await page.getByTestId('lastName').fill(CLIENTE.lastName);
   await page.getByTestId('postalCode').fill(CLIENTE.postalCode);
   await page.getByTestId('continue').click();
 
   // 5. Resumen: subtotal = suma de precios y total = subtotal + impuestos
+  await expect(page).toHaveURL(/checkout-step-two\.html/);
   const sumaPrecios = Object.values(preciosCatalogo).reduce((a, b) => a + b, 0);
   const subtotal = aCentimos(await page.getByTestId('subtotal-label').innerText());
   const impuestos = aCentimos(await page.getByTestId('tax-label').innerText());
